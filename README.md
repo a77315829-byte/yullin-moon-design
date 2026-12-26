@@ -1,8 +1,12 @@
 # OPENMOON / yullinmoon
 
-**LLM 구조화 추출과 검토 절차를 결합한 견적 업무 보조 시스템**
+**주문 메일에서 견적 초안을 만드는 초기 프로그램을 혼자 개발했습니다.**
 
-주문 메일과 첨부파일에서 필요한 정보를 추출하고, 과거 견적·현재 단가표를 근거로 검토 가능한 견적 초안을 만드는 업무용 AI 서비스입니다.
+메일과 첨부에서 뽑은 품목·수량·규격을 원문과 대조할 수 있게 했습니다. 단가는 프로그램이 조회하고, 필수값이나 단가가 불확실하면 생성을 멈춰 담당자가 검토하도록 했습니다.
+
+[웹 데모](https://openmoon-quote.wjddn5829.chatgpt.site/) · [핵심 코드](backend/app/services/review_service.py#L86-L166) · [상담 기능을 확장한 팀 버전](https://github.com/a77315829-byte/yullinmoondesign_) · [전체 포트폴리오](https://github.com/a77315829-byte/ai-engineer-portfolio)
+
+> 예제 주문의 수량을 바꾸고 합계와 출처를 확인해 보세요. 모든 자료는 가상이며 메일 발송과 외부 AI 호출은 없습니다.
 
 2026.08.03 - 2026.09.07 | 기업협력 인턴 · 3인 팀 | 초기 MVP 단독 구현 · 상담 Agent 확장  
 `Python · FastAPI · Pydantic · SQLAlchemy · SQLite · React · TypeScript · OpenAI / Anthropic`
@@ -35,5 +39,3 @@
 [구조화 추출](backend/app/services/llm_service.py) · [검토 처리](backend/app/services/review_service.py) · [단가 조회](backend/app/services/price_service.py) · [견적 생성](backend/app/services/quotation_service.py)
 
 설치, 메일 계정·API 연결 및 발송 설정은 [실행 문서](README_DETAILS.md)에 정리했습니다. 공개 설명에는 실제 고객 자료를 포함하지 않습니다.
-
-화면·구성도는 설명을 위한 자료이며, 구성도는 현재 코드의 처리 흐름을 정리한 것입니다. 실험 수치와 본인 기여 범위는 위에 명시한 기준으로 해석합니다.
